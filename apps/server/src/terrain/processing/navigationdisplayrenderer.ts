@@ -197,9 +197,8 @@ export class NavigationDisplayRenderer {
   }
 
   public shutdown(): void {
-    if (this.pixelPattern !== null) {
-      this.pixelPattern.delete();
-    }
+    // pixelPattern belongs to patternUpload (immutable:false) — destroying the kernel releases it
+    this.pixelPattern = null;
     this.patternUpload.destroy();
     this.localHistogram.destroy();
     this.histogram.destroy();

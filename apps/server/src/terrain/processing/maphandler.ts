@@ -71,10 +71,8 @@ export class MapHandler {
 
   private cleanupMemory(): void {
     this.worldmap.resetInternalData();
-    if (this.cachedElevationData.gpuData !== null) {
-      this.cachedElevationData.gpuData.delete();
-      this.cachedElevationData.gpuData = null;
-    }
+    // gpuData is uploadWorldMapToGPU's own output texture (immutable:false) — destroying the kernel releases it
+    this.cachedElevationData.gpuData = null;
     this.cachedElevationData.cachedTiles = 0;
     this.cachedElevationData.cpuData = null;
 
@@ -167,7 +165,6 @@ export class MapHandler {
     this.initialized = false;
 
     // destroy all generic GPU related instances
-    if (this.cachedElevationData.gpuData !== null) this.cachedElevationData.gpuData.delete();
     if (this.extractLocalElevationMap !== null) this.extractLocalElevationMap.destroy();
     if (this.extractElevationProfile !== null) this.extractElevationProfile.destroy();
     if (this.uploadWorldMapToGPU !== null) this.uploadWorldMapToGPU.destroy();
